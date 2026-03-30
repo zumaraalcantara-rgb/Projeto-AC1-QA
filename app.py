@@ -51,5 +51,24 @@ with st.form("novo_bug"):
 st.subheader("Lista de Falhas Encontradas")
 conn = sqlite3.connect('bugs.db')
 df = pd.read_sql_query("SELECT * FROM falhas", conn)
-st.dataframe(df, use_container_width=True)
+
+# --- FUNÇÃO PARA COLORIR A TABELA ---
+def colorir_severidade(val):
+    if val == 'Crítica':
+        color = '#ff4b4b' # Vermelho vivo
+    elif val == 'Alta':
+        color = '#ffa500' # Laranja
+    elif val == 'Média':
+        color = '#ffffcc' # Amarelo claro
+    else:
+        color = '#d4edda' # Verde claro
+    return f'background-color: {color}'
+
+# Aplicando a cor apenas na coluna de severidade
+if not df.empty:
+    df_colorido = df.style.applymap(colorir_severidade, subset=['severidade'])
+    st.dataframe(df_colorido, use_container_width=True)
+else:
+    st.write("Nenhum bug registrado ainda.")
+
 conn.close()
