@@ -2,6 +2,7 @@
 
 ## 📌 Descrição
 Este projeto é um sistema de gerenciamento de falhas (bugs) desenvolvido para a disciplina de desenvolvimento de sistemas. O objetivo é permitir que um analista de QA registre e visualize erros encontrados durante os testes.
+Ao adicionar um bug e classificar conforme lista de "Severidade' note que para diferenciar a severidade adicionamos cores.
 
 ## 🏗️ Arquitetura do Projeto (3 Camadas)
 O projeto foi estruturado seguindo o modelo de camadas para garantir a organização:
@@ -21,3 +22,4 @@ O projeto foi estruturado seguindo o modelo de camadas para garantir a organiza�
 2. Instale as dependências:
    ```bash
    pip install streamlit pandas
+
